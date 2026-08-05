@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sugar & Bloom — Handcrafted Cakes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush:#F7E3E6;
+    --blush-deep:#EFC7CE;
+    --cream:#FFFBF5;
+    --rose:#C6667A;
+    --rose-deep:#A64B60;
+    --cocoa:#5C3A32;
+    --cocoa-soft:#8A6B61;
+    --gold:#D8A857;
+    --line:#EAD9D3;
+    --radius:22px;
+    --shadow:0 24px 50px -24px rgba(92,58,50,0.28);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Poppins',sans-serif;
+    background:var(--cream);
+    color:var(--cocoa);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.script{font-family:'Playfair Display',serif;}
+  .script-accent{font-family:'Dancing Script',cursive;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+  section{padding:90px 0;}
+  .eyebrow{
+    display:inline-block;font-size:13px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--rose-deep);margin-bottom:14px;
+  }
+  .sec-head{max-width:600px;margin:0 auto 48px;text-align:center;}
+  .sec-head h2{font-size:clamp(28px,4vw,40px);font-weight:600;color:var(--cocoa);margin-bottom:12px;}
+  .sec-head p{color:var(--cocoa-soft);font-size:16px;line-height:1.6;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:15px 32px;border-radius:100px;font-weight:600;font-size:15px;
+    cursor:pointer;border:none;transition:transform .18s ease, box-shadow .18s ease;
+    font-family:'Poppins',sans-serif;
+  }
+  .btn-primary{background:var(--rose);color:white;box-shadow:0 16px 30px -12px rgba(198,102,122,0.55);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 36px -12px rgba(198,102,122,0.65);}
+  .btn-outline{background:transparent;color:var(--rose-deep);border:1.5px solid var(--rose-deep);}
+  .btn-outline:hover{background:var(--blush);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,251,245,0.9);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;max-width:1120px;margin:0 auto;}
+  .logo{font-size:22px;font-weight:700;color:var(--rose-deep);display:flex;align-items:center;gap:8px;}
+  .logo .ic{font-size:20px;}
+  .nav-links{display:flex;gap:30px;font-weight:500;font-size:14.5px;color:var(--cocoa);}
+  .nav-links a:hover{color:var(--rose-deep);}
+  .nav-cta{display:flex;gap:14px;}
+  @media(max-width:800px){.nav-links{display:none;}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:100px 0 80px;
+    background:
+      radial-gradient(700px 400px at 85% 0%, var(--blush) 0%, transparent 70%),
+      radial-gradient(600px 400px at 5% 100%, var(--blush-deep) 0%, transparent 70%),
+      var(--cream);
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero .deco{
+    position:absolute;font-size:60px;opacity:.5;filter:drop-shadow(0 10px 14px rgba(198,102,122,0.15));
+    animation:sway 6s ease-in-out infinite;
+  }
+  .deco-1{top:14%;left:8%;}
+  .deco-2{top:20%;right:10%;animation-delay:1s;}
+  .deco-3{bottom:10%;left:14%;animation-delay:2s;font-size:40px;}
+  .deco-4{bottom:16%;right:14%;animation-delay:1.5s;font-size:44px;}
+  @keyframes sway{
+    0%,100%{transform:translateY(0) rotate(-3deg);}
+    50%{transform:translateY(-14px) rotate(3deg);}
+  }
+  .hero-inner{position:relative;z-index:2;max-width:680px;margin:0 auto;}
+  .hero .eyebrow{background:white;padding:8px 18px;border-radius:100px;box-shadow:var(--shadow);}
+  .hero h1{
+    font-size:clamp(40px,6.4vw,68px);font-weight:700;line-height:1.08;
+    margin:22px 0 18px;color:var(--cocoa);
+  }
+  .hero .tagline{
+    font-size:clamp(22px,3vw,30px);color:var(--rose-deep);margin-bottom:30px;
+  }
+  .hero p.sub{
+    color:var(--cocoa-soft);font-size:16.5px;line-height:1.7;max-width:520px;margin:0 auto 34px;
+  }
+  .hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+  /* ---------- QUIZ ---------- */
+  .quiz-section{background:var(--blush);}
+  .quiz-card{
+    max-width:640px;margin:0 auto;background:white;border-radius:28px;
+    box-shadow:var(--shadow);padding:44px 40px;position:relative;min-height:400px;
+  }
+  .quiz-progress{display:flex;gap:8px;justify-content:center;margin-bottom:30px;}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--blush-deep);transition:background .3s ease, transform .3s ease;}
+  .dot.active{background:var(--rose);transform:scale(1.25);}
+  .dot.done{background:var(--gold);}
+  .quiz-step{display:none;animation:fadeIn .45s ease;}
+  .quiz-step.active{display:block;}
+  @keyframes fadeIn{
+    from{opacity:0;transform:translateY(14px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  .quiz-step h3{
+    text-align:center;font-size:24px;font-weight:600;margin-bottom:8px;color:var(--cocoa);
+  }
+  .quiz-step .q-sub{text-align:center;color:var(--cocoa-soft);font-size:14.5px;margin-bottom:28px;}
+  .quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .quiz-options.single{grid-template-columns:1fr;}
+  .q-option{
+    padding:18px 16px;border-radius:16px;border:1.5px solid var(--line);
+    background:var(--cream);cursor:pointer;font-weight:500;font-size:15px;
+    text-align:center;transition:all .18s ease;display:flex;flex-direction:column;align-items:center;gap:6px;
+  }
+  .q-option .emoji{font-size:26px;}
+  .q-option:hover{border-color:var(--rose);background:var(--blush);transform:translateY(-3px);}
+  .quiz-back{
+    display:inline-block;margin-top:24px;font-size:13.5px;color:var(--cocoa-soft);cursor:pointer;
+    text-align:center;width:100%;
+  }
+  .quiz-back:hover{color:var(--rose-deep);}
+
+  .quiz-result{text-align:center;}
+  .result-badge{
+    display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:10px;
+  }
+  .result-card{
+    display:flex;gap:22px;align-items:center;text-align:left;
+    background:var(--blush);border-radius:20px;padding:24px;margin:20px 0 26px;
+  }
+  .result-emoji{
+    font-size:52px;flex-shrink:0;width:88px;height:88px;border-radius:20px;
+    background:white;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);
+  }
+  .result-info h4{font-size:20px;font-weight:700;color:var(--cocoa);margin-bottom:4px;}
+  .result-info p{font-size:14px;color:var(--cocoa-soft);line-height:1.5;margin-bottom:6px;}
+  .result-info .price{font-weight:700;color:var(--rose-deep);font-size:16px;}
+  .quiz-restart{
+    margin-top:6px;font-size:13.5px;color:var(--cocoa-soft);cursor:pointer;text-decoration:underline;
+  }
+
+  /* ---------- MENU ---------- */
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .cake-card{
+    background:white;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .cake-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+  .cake-visual{
+    height:140px;display:flex;align-items:center;justify-content:center;font-size:56px;
+  }
+  .cake-visual.v1{background:linear-gradient(135deg,#F4E0C7,#EFC7CE);}
+  .cake-visual.v2{background:linear-gradient(135deg,#D8B8A8,#8A6B61);}
+  .cake-visual.v3{background:linear-gradient(135deg,#F7E3E6,#F4E0C7);}
+  .cake-visual.v4{background:linear-gradient(135deg,#E9D5F0,#F7E3E6);}
+  .cake-visual.v5{background:linear-gradient(135deg,#5C3A32,#8A6B61);}
+  .cake-visual.v6{background:linear-gradient(135deg,#F9F3E0,#EFDAA0);}
+  .cake-body{padding:22px 22px 26px;}
+  .cake-body h3{font-size:19px;font-weight:600;color:var(--cocoa);margin-bottom:8px;}
+  .cake-body p{font-size:14px;color:var(--cocoa-soft);line-height:1.6;margin-bottom:14px;min-height:64px;}
+  .cake-price{font-weight:700;color:var(--rose-deep);font-size:17px;}
+
+  /* ---------- REVIEWS ---------- */
+  .reviews{background:var(--blush);}
+  .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .review-card{
+    background:white;border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;gap:16px;
+  }
+  .review-stars{color:var(--gold);font-size:15px;letter-spacing:2px;}
+  .review-quote{font-size:15px;color:var(--cocoa);line-height:1.7;font-style:italic;}
+  .review-name{font-weight:700;font-size:14px;color:var(--rose-deep);margin-top:auto;}
+  .review-role{font-size:12.5px;color:var(--cocoa-soft);}
+
+  /* ---------- CONTACT ---------- */
+  .contact-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:44px;align-items:start;}
+  .contact-info h2{font-size:32px;font-weight:600;margin-bottom:16px;color:var(--cocoa);}
+  .contact-info p{color:var(--cocoa-soft);line-height:1.7;margin-bottom:26px;font-size:15px;}
+  .info-line{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px;}
+  .info-line .ic{
+    width:42px;height:42px;border-radius:12px;background:var(--blush);
+    display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+  }
+  .info-line .txt strong{display:block;font-size:14.5px;color:var(--cocoa);}
+  .info-line .txt span{font-size:13.5px;color:var(--cocoa-soft);}
+
+  .contact-form{
+    background:white;border:1px solid var(--line);border-radius:var(--radius);
+    padding:36px;box-shadow:var(--shadow);
+  }
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  .form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+  .form-group label{font-size:13px;font-weight:600;color:var(--cocoa);}
+  .form-group input,.form-group textarea{
+    padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);
+    font-family:'Poppins',sans-serif;font-size:14.5px;color:var(--cocoa);background:var(--cream);
+    transition:border-color .18s ease;
+  }
+  .form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--rose);}
+  .form-group textarea{resize:vertical;min-height:100px;}
+  .form-note{font-size:12.5px;color:var(--cocoa-soft);margin-top:10px;text-align:center;}
+  .form-success{
+    display:none;text-align:center;padding:20px;background:var(--blush);border-radius:16px;
+    color:var(--rose-deep);font-weight:600;margin-top:16px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--cocoa);color:#F3E5DE;padding:40px 0;text-align:center;
+  }
+  footer .logo{justify-content:center;color:white;margin-bottom:10px;}
+  footer p{font-size:13.5px;opacity:.75;}
+
+  @media(max-width:900px){
+    .menu-grid,.review-grid{grid-template-columns:1fr;}
+    .contact-wrap{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .quiz-options{grid-template-columns:1fr;}
+    .quiz-card{padding:32px 24px;}
+    .result-card{flex-direction:column;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#" class="logo"><span class="ic">🌸</span>Sugar &amp; Bloom</a>
+    <ul class="nav-links">
+      <li><a href="#quiz">Find Your Cake</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-primary">Order Now</a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="deco deco-1">🍰</div>
+  <div class="deco deco-2">🌷</div>
+  <div class="deco deco-3">✨</div>
+  <div class="deco deco-4">🧁</div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Est. Boutique Bakery</span>
+    <h1>Sugar &amp; Bloom</h1>
+    <div class="tagline script-accent">Handcrafted cakes for life's sweetest moments</div>
+    <p class="sub">Every cake we bake is made by hand, from scratch, just for you. Whether it's a birthday, a wedding, or simply a Tuesday that deserves something special — we'll help you find the perfect one.</p>
+    <div class="hero-actions">
+      <a href="#quiz" class="btn btn-primary">Find My Perfect Cake</a>
+      <a href="#menu" class="btn btn-outline">Browse the Menu</a>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-section" id="quiz">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">3 Quick Questions</span>
+      <h2>Let's Find Your Perfect Cake</h2>
+      <p>Answer a few quick questions and we'll recommend the cake that fits your celebration best.</p>
+    </div>
+
+    <div class="quiz-card">
+      <div class="quiz-progress">
+        <div class="dot active" data-dot="1"></div>
+        <div class="dot" data-dot="2"></div>
+        <div class="dot" data-dot="3"></div>
+        <div class="dot" data-dot="4"></div>
+      </div>
+
+      <!-- Step 1: Occasion -->
+      <div class="quiz-step active" data-step="1">
+        <h3>What's the occasion?</h3>
+        <div class="q-sub">Pick the one that fits your celebration.</div>
+        <div class="quiz-options">
+          <div class="q-option" data-value="Birthday"><span class="emoji">🎂</span>Birthday</div>
+          <div class="q-option" data-value="Wedding"><span class="emoji">💍</span>Wedding</div>
+          <div class="q-option" data-value="Anniversary"><span class="emoji">💐</span>Anniversary</div>
+          <div class="q-option" data-value="Just Because"><span class="emoji">✨</span>Just Because</div>
+        </div>
+      </div>
+
+      <!-- Step 2: Flavor -->
+      <div class="quiz-step" data-step="2">
+        <h3>What flavor sounds best?</h3>
+        <div class="q-sub">Trust your first instinct!</div>
+        <div class="quiz-options">
+          <div class="q-option" data-value="Chocolate"><span class="emoji">🍫</span>Chocolate</div>
+          <div class="q-option" data-value="Vanilla"><span class="emoji">🌼</span>Vanilla</div>
+          <div class="q-option" data-value="Cheese"><span class="emoji">🧀</span>Cheese</div>
+        </div>
+        <div class="quiz-back" data-back="1">← Back</div>
+      </div>
+
+      <!-- Step 3: Budget -->
+      <div class="quiz-step" data-step="3">
+        <h3>What's your budget?</h3>
+        <div class="q-sub">This helps us recommend the right size and style.</div>
+        <div class="quiz-options single">
+          <div class="q-option" data-value="Under $100">Under $100</div>
+          <div class="q-option" data-value="$100–$200">$100 – $200</div>
+          <div class="q-option" data-value="$200+">$200+</div>
+        </div>
+        <div class="quiz-back" data-back="2">← Back</div>
+      </div>
+
+      <!-- Step 4: Result -->
+      <div class="quiz-step" data-step="4">
+        <div class="quiz-result">
+          <span class="result-badge">Your Match</span>
+          <h3 id="resultHeadline">We found your cake!</h3>
+          <div class="result-card">
+            <div class="result-emoji" id="resultEmoji">🍰</div>
+            <div class="result-info">
+              <h4 id="resultName">Cake Name</h4>
+              <p id="resultDesc">Description goes here.</p>
+              <div class="price" id="resultPrice">$0</div>
+            </div>
+          </div>
+          <a href="#contact" class="btn btn-primary" id="resultOrderBtn">Order This Cake</a>
+          <div class="quiz-restart" data-restart="1">Start Over</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Our Menu</span>
+      <h2>Baked Fresh, Made With Love</h2>
+      <p>Six signature cakes, each made to order using real butter, real fruit, and no shortcuts.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="cake-card">
+        <div class="cake-visual v1">🍰</div>
+        <div class="cake-body">
+          <h3>Classic Vanilla Bean Bliss</h3>
+          <p>Soft vanilla bean sponge layered with silky buttercream and a touch of Madagascar vanilla. Simple, timeless, and always a favorite.</p>
+          <div class="cake-price">$85</div>
+        </div>
+      </div>
+      <div class="cake-card">
+        <div class="cake-visual v2">🍫</div>
+        <div class="cake-body">
+          <h3>Velvet Chocolate Decadence</h3>
+          <p>Rich dark chocolate sponge with a glossy ganache finish. For anyone who believes more chocolate is always the answer.</p>
+          <div class="cake-price">$95</div>
+        </div>
+      </div>
+      <div class="cake-card">
+        <div class="cake-visual v3">🍓</div>
+        <div class="cake-body">
+          <h3>Classic New York Cheesecake</h3>
+          <p>Dense, creamy, and baked low and slow with a buttery graham crust. Topped with fresh seasonal berries.</p>
+          <div class="cake-price">$90</div>
+        </div>
+      </div>
+      <div class="cake-card">
+        <div class="cake-visual v4">🌹</div>
+        <div class="cake-body">
+          <h3>Rose Gold Vanilla Wedding Cake</h3>
+          <p>A three-tier showstopper with hand-piped florals, gold leaf accents, and delicate vanilla-almond layers. Built for your big day.</p>
+          <div class="cake-price">$325</div>
+        </div>
+      </div>
+      <div class="cake-card">
+        <div class="cake-visual v5">🌙</div>
+        <div class="cake-body">
+          <h3>Midnight Chocolate Truffle Tower</h3>
+          <p>Layers of chocolate truffle sponge, espresso ganache, and hand-dipped chocolate truffles. Deep, indulgent, unforgettable.</p>
+          <div class="cake-price">$275</div>
+        </div>
+      </div>
+      <div class="cake-card">
+        <div class="cake-visual v6">🍋</div>
+        <div class="cake-body">
+          <h3>Lemon Blueberry Cheesecake Deluxe</h3>
+          <p>Bright lemon cheesecake swirled with wild blueberry compote, finished with a delicate lemon glaze and edible flowers.</p>
+          <div class="cake-price">$240</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Sweet Words</span>
+      <h2>What Our Customers Say</h2>
+      <p>We're grateful for every celebration we get to be part of.</p>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote">"The wedding cake was more beautiful than I imagined, and it tasted even better. Every single guest asked where we got it."</p>
+        <div class="review-name">Maria T.</div>
+        <div class="review-role">Bride, June Wedding</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote">"I ordered the chocolate truffle tower for my husband's birthday and it disappeared in one evening. Rich, moist, absolutely perfect."</p>
+        <div class="review-name">Jenna R.</div>
+        <div class="review-role">Repeat Customer</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote">"The quiz on their website actually recommended exactly what I needed. The lemon blueberry cheesecake was the star of our party."</p>
+        <div class="review-name">Devon K.</div>
+        <div class="review-role">First-Time Customer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap contact-wrap">
+    <div class="contact-info">
+      <span class="eyebrow">Get In Touch</span>
+      <h2>Let's Plan Your Order</h2>
+      <p>Fill out the form and we'll follow up within 24 hours to confirm details, flavors, and pickup or delivery. For rush orders, please call us directly.</p>
+      <div class="info-line">
+        <div class="ic">📍</div>
+        <div class="txt"><strong>Visit Us</strong><span>123 Blossom Lane, Maple Grove</span></div>
+      </div>
+      <div class="info-line">
+        <div class="ic">📞</div>
+        <div class="txt"><strong>Call Us</strong><span>(555) 012-3456</span></div>
+      </div>
+      <div class="info-line">
+        <div class="ic">✉️</div>
+        <div class="txt"><strong>Email Us</strong><span>hello@sugarandbloom.com</span></div>
+      </div>
+      <div class="info-line">
+        <div class="ic">🕒</div>
+        <div class="txt"><strong>Hours</strong><span>Tue–Sat, 9am–6pm</span></div>
+      </div>
+    </div>
+
+    <form class="contact-form" id="orderForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="date">Date Needed</label>
+          <input type="date" id="date" name="date" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="message">Tell Us About Your Order</label>
+        <textarea id="message" name="message" placeholder="Cake flavor, occasion, size, design ideas..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Send Order Request</button>
+      <div class="form-note">Submitting will open your email app with the details pre-filled, ready to send to us.</div>
+      <div class="form-success" id="formSuccess">Thank you! Your email app should now be open with your order details. We'll be in touch within 24 hours. 🌸</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">🌸 Sugar &amp; Bloom</div>
+  <p>© 2026 Sugar &amp; Bloom. Handcrafted cakes for life's sweetest moments.</p>
+</footer>
+
+<script>
+  /* ---------- QUIZ LOGIC ---------- */
+  const answers = { occasion:null, flavor:null, budget:null };
+
+  const cakeDB = {
+    "Vanilla_budget":   { name:"Classic Vanilla Bean Bliss", desc:"Soft vanilla bean sponge with silky buttercream — simple, timeless, and always a favorite.", price:"$85", emoji:"🍰" },
+    "Vanilla_premium":  { name:"Rose Gold Vanilla Wedding Cake", desc:"A three-tier showstopper with hand-piped florals and gold leaf accents.", price:"$325", emoji:"🌹" },
+    "Chocolate_budget": { name:"Velvet Chocolate Decadence", desc:"Rich dark chocolate sponge with a glossy ganache finish.", price:"$95", emoji:"🍫" },
+    "Chocolate_premium":{ name:"Midnight Chocolate Truffle Tower", desc:"Layers of chocolate truffle sponge, espresso ganache, and hand-dipped truffles.", price:"$275", emoji:"🌙" },
+    "Cheese_budget":    { name:"Classic New York Cheesecake", desc:"Dense, creamy cheesecake with a buttery graham crust and fresh berries.", price:"$90", emoji:"🍓" },
+    "Cheese_premium":   { name:"Lemon Blueberry Cheesecake Deluxe", desc:"Bright lemon cheesecake swirled with wild blueberry compote.", price:"$240", emoji:"🍋" }
+  };
+
+  const steps = document.querySelectorAll('.quiz-step');
+  const dots = document.querySelectorAll('.dot');
+
+  function goToStep(n){
+    steps.forEach(s => s.classList.toggle('active', s.dataset.step === String(n)));
+    dots.forEach(d => {
+      const dn = Number(d.dataset.dot);
+      d.classList.toggle('active', dn === n);
+      d.classList.toggle('done', dn < n);
+    });
+  }
+
+  document.querySelectorAll('.quiz-step[data-step="1"] .q-option').forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      answers.occasion = opt.dataset.value;
+      goToStep(2);
+    });
+  });
+
+  document.querySelectorAll('.quiz-step[data-step="2"] .q-option').forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      answers.flavor = opt.dataset.value;
+      goToStep(3);
+    });
+  });
+
+  document.querySelectorAll('.quiz-step[data-step="3"] .q-option').forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      answers.budget = opt.dataset.value;
+      showResult();
+      goToStep(4);
+    });
+  });
+
+  document.querySelectorAll('.quiz-back').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      goToStep(Number(btn.dataset.back));
+    });
+  });
+
+  document.querySelectorAll('.quiz-restart').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      answers.occasion = answers.flavor = answers.budget = null;
+      goToStep(1);
+    });
+  });
+
+  function showResult(){
+    const tier = answers.budget === "$200+" ? "premium" : "budget";
+    const key = `${answers.flavor}_${tier}`;
+    const cake = cakeDB[key] || cakeDB["Vanilla_budget"];
+
+    document.getElementById('resultHeadline').textContent =
+      `Perfect for your ${answers.occasion.toLowerCase()}!`;
+    document.getElementById('resultEmoji').textContent = cake.emoji;
+    document.getElementById('resultName').textContent = cake.name;
+    document.getElementById('resultDesc').textContent = cake.desc;
+    document.getElementById('resultPrice').textContent = cake.price;
+
+    const messageBox = document.getElementById('message');
+    if(messageBox && !messageBox.value){
+      messageBox.value = `Hi! The quiz recommended the ${cake.name} for my ${answers.occasion.toLowerCase()} (flavor: ${answers.flavor}, budget: ${answers.budget}). I'd love to place an order.`;
+    }
+  }
+
+  /* ---------- CONTACT FORM ---------- */
+  const form = document.getElementById('orderForm');
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const email = document.getElementById('email').value;
+    const date = document.getElementById('date').value;
+    const message = document.getElementById('message').value;
+
+    const subject = encodeURIComponent(`Cake Order Request from ${name}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nDate Needed: ${date}\n\nMessage:\n${message}`
+    );
+
+    window.location.href = `mailto:hello@sugarandbloom.com?subject=${subject}&body=${body}`;
+
+    document.getElementById('formSuccess').style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
